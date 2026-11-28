@@ -65,7 +65,7 @@ input::placeholder,textarea::placeholder{color:rgba(0,0,0,.4)}
 .stage{position:relative;overflow:hidden;min-width:0;background:var(--on)}
 .stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 35%;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
 .stage.open>img{transform:scale(1.06);filter:blur(6px)}
-.panel{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s;color:var(--on);padding:0 clamp(20px,4vw,3.5rem) 3rem}
+.panel{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s;color:var(--on);--pad:clamp(20px,4vw,3.5rem);padding:0 var(--pad) 3rem}
 .panel.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 #posts{background:var(--orange)} #odds{background:var(--lilac)} #more{background:var(--navy);color:var(--govgrey)}
 .bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem 1rem;padding-block:1.3rem 1.1rem;background:inherit;font:500 1rem var(--mono)}
@@ -133,6 +133,13 @@ a.card:hover{background:rgba(255,255,255,.52)}
 .gov .read{display:flex;align-items:center;gap:.55rem;text-decoration:none;background:var(--navy);color:var(--govgrey);font:600 .9rem var(--gf);letter-spacing:.04em;text-transform:uppercase;padding:.75rem 1.2rem}
 .gov .read svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .gov .read:hover{background:var(--govblue)}
+.gov .btns .read{justify-content:center}
+#more{container-type:inline-size}
+@container (max-width:36rem){
+  .gov{margin:0 calc(-1 * var(--pad));padding:1.75rem max(20px,1.25rem)}
+  .gov .btns{flex:1 1 100%;min-width:0}
+  .gov .abstract{padding:1.1rem}
+}
 .gov .fine{font:italic 400 .92rem/1.5 var(--gf);color:var(--govblue);margin:1.1rem 0 0}
 .gov .abstract{background:var(--abs);color:var(--abs-ink);padding:clamp(1.1rem,3vw,2rem)}
 .gov .abstract h3{font:600 1.35rem var(--gf);margin:0 0 .8rem}
