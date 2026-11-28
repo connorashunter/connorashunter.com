@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Researching AI risk. Former debate coach.">
+<meta property="og:title" content="Connor A. Stewart Hunter">
+<meta property="og:description" content="Researching AI risk. Former debate coach.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://connorashunter.com/">
+<title>Connor A. Stewart Hunter</title>
+<link rel="icon" type="image/png" sizes="64x64" href="icon/favicon-64.png">
+<link rel="apple-touch-icon" href="icon/favicon-256.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=Sen:wght@400;700&family=Inconsolata:wght@500;700&family=Lora:wght@400;600;700&family=Figtree:wght@400;600&display=swap">
+<style>
+/* Layout: one screen, two halves. The left holds the name, intro, three bars and the contact form. The right is a stage: the photo by default, and each bar slides a full-colour panel over it. One light look by choice, using the current site's own fonts and colours. */
+:root{
+  color-scheme:light;
+  --paper:#FCF2DE; --ink:rgba(0,0,0,.67); --soft:rgba(0,0,0,.5); --line:rgba(0,0,0,.16);
+  --orange:#EBAF6A; --sky:#A1D8F7; --lilac:#BFC6FA; --navy:#111E2B; --govblue:#002F54; --govgrey:#D6DEDB; --white:#FFFFFF; --abs:#CFE0F2; --abs-ink:#10151C; --on:#33302C; --brown:#6B4423; --soft-on:#9B948A; --submit:#FFBA52;
+  --head:"Lexend","Segoe UI",system-ui,sans-serif;
+  --body:"Sen","Segoe UI",system-ui,sans-serif;
+  --mono:"Inconsolata",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--paper);color:var(--soft);font:400 1rem/1.65 var(--body);overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:100%}
+.left{display:flex;flex-direction:column;gap:1.1rem;overflow-y:auto;scrollbar-width:thin;padding-block:clamp(1.25rem,3.5vh,3.25rem);padding-left:max(clamp(20px,4.5vw,4rem),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,4.5vw,4rem),env(safe-area-inset-right,0px));min-width:0}
+h1{font:400 min(2.4rem,2.4vw)/1.1 var(--head);color:var(--ink);margin:0 0 1.1rem;white-space:nowrap}
+.intro p{margin:0 0 .7rem}
+.intro p:last-child{margin:0}
+.rule{flex:none;height:9px;background:repeating-linear-gradient(-45deg,var(--line) 0 1.5px,transparent 1.5px 6px);margin-inline:calc(-1 * clamp(20px,4.5vw,4rem))}
+.switches{display:grid;gap:.75rem}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;text-align:left;border:0;border-radius:12px;padding:.85rem 1.3rem;cursor:pointer;color:rgba(0,0,0,.6);font:500 1.02rem var(--mono);transition:transform .2s,box-shadow .2s}
+.sw.o{background:var(--orange)} .sw.s{background:var(--lilac)} .sw.g{background:var(--sky)}
+.sw:hover{transform:translateX(5px)}
+.sw[aria-pressed="true"]{transform:translateX(12px);box-shadow:-12px 0 0 var(--on);color:var(--on)}
+.sw .arrow{transition:transform .25s}
+.sw[aria-pressed="true"] .arrow{transform:rotate(180deg)}
+
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+form h2{grid-column:1/-1;font:400 1.15rem var(--body);text-align:center;margin:0 0 .2rem;color:var(--soft)}
+form .wide{grid-column:1/-1}
+label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+input,textarea{width:100%;font:400 .95rem var(--body);padding:.65rem .9rem;border-radius:10px;border:1px solid rgba(0,0,0,.22);background:transparent;color:var(--ink);resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(0,0,0,.4)}
+.send{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.submit{font:500 1rem var(--mono);color:rgba(0,0,0,.6);background:var(--submit);border:0;border-radius:10px;padding:.6rem 1.6rem;cursor:pointer}
+.submit:hover{filter:brightness(1.05)}
+.social{display:flex;gap:1rem;align-items:center}
+.social a{display:block;line-height:0;opacity:.5;transition:opacity .2s}
+.social a:hover{opacity:.85}
+.social svg{width:1.6rem;height:1.6rem;fill:#000}
+#cnote{font-size:.85rem}
+
+.stage{position:relative;overflow:hidden;min-width:0;background:var(--on)}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 35%;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.stage.open>img{transform:scale(1.06);filter:blur(6px)}
+.panel{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s;color:var(--on);padding:0 clamp(20px,4vw,3.5rem) 3rem}
+.panel.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#posts{background:var(--orange)} #odds{background:var(--lilac)} #more{background:var(--navy);color:var(--govgrey)}
+.bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem 1rem;padding-block:1.3rem 1.1rem;background:inherit;font:500 1rem var(--mono)}
+.bar .pub{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.bar .pub span{border-bottom:1.5px solid currentColor}
+.bar .pub img{width:2rem;height:2rem;border-radius:7px;background:var(--paper);display:block}
+.bar .pub:hover{opacity:.7}
+.seg{display:flex;gap:.5rem}
+.pillbtn{font:500 .95rem var(--mono);border:1.5px solid currentColor;border-radius:99px;background:transparent;padding:.3rem .95rem;cursor:pointer;text-decoration:none;color:inherit}
+.pillbtn:hover,.pillbtn[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:var(--paper)}
+
+.subscribe{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.7rem;background:rgba(255,255,255,.5);color:var(--on);border-radius:16px;padding:.9rem 1rem;margin:.4rem auto .75rem;width:fit-content;max-width:100%}
+.subscribe input{flex:0 1 20rem;width:20rem;min-width:0;background:transparent;border:1.5px solid rgba(0,0,0,.3);color:var(--on);border-radius:10px;padding:.6rem .9rem;font:400 1rem var(--body)}
+.subscribe input::placeholder{color:rgba(0,0,0,.45)}
+.subscribe .go{font:500 1rem var(--mono);text-decoration:none;background:var(--brown);color:var(--paper);border-radius:10px;padding:.62rem 1.2rem}
+.subscribe .go:hover{background:var(--on)}
+.morewrap{display:flex;justify-content:center;gap:.6rem;padding-top:1.25rem}
+.morewrap .pillbtn{font-size:1rem;padding:.5rem 1.6rem}
+.cards{list-style:none;margin:0;padding:.4rem 0 0;display:grid;gap:.75rem}
+.card{display:grid;gap:1.5rem;align-items:center;text-decoration:none;padding:1.2rem 1.4rem;background:rgba(255,255,255,.22);border-radius:16px;transition:background .2s}
+a.card:hover{background:rgba(255,255,255,.52)}
+.card b{display:block;font:400 clamp(1.35rem,2.3vw,1.9rem)/1.15 var(--head);text-wrap:balance}
+.card .sub{display:block;margin:.4rem 0 .45rem;font-size:1.02rem;line-height:1.45}
+.card .meta{font:500 .88rem var(--mono);opacity:.75}
+.titles .card{grid-template-columns:minmax(0,1fr) clamp(6.5rem,24%,12rem)}
+.titles .card b{font:600 clamp(1.3rem,2.1vw,1.7rem)/1.2 "Lora",Georgia,serif}
+.titles .card .sub,.titles .card .meta{font-family:-apple-system,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif}
+.titles .card .sub{font-size:1.08rem;margin:.35rem 0 .4rem}
+.titles .card .meta{font-size:.82rem;font-weight:400;text-transform:uppercase;letter-spacing:.02em;opacity:.65}
+.titles img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+#odds{display:flex;flex-direction:column}
+#odds .bar{flex:none}
+.qs{margin-block:auto;gap:1.15rem}
+.qs .card{grid-template-columns:clamp(4.6rem,9vw,7.6rem) 4.2rem minmax(0,1fr);gap:clamp(.7rem,1.6vw,1.4rem);padding-block:1.1rem}
+.qs b{font:700 clamp(2.5rem,5vw,4.2rem)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-align:right}
+.qs b small{font-size:.4em;font-weight:400;letter-spacing:0}
+.qs .q{font-size:1.15rem;line-height:1.35;min-height:4.05em;display:flex;align-items:center}
+.qs .tr{font:500 .8rem/1.2 var(--mono);opacity:.8;text-align:center;border-inline:1.5px solid rgba(0,0,0,.18);padding-block:.3rem}
+.qs .tr strong{display:block;font:400 1.15rem/1.1 var(--head)}
+.gov{--gf:"Figtree","Proxima Nova","Segoe UI",system-ui,sans-serif;background:var(--white);color:var(--govblue);font:400 1.05rem/1.55 var(--gf);padding:clamp(1.5rem,4vw,3rem);margin-top:clamp(1.25rem,4vw,3rem)}
+.gov h2 a{color:inherit;text-decoration:none}
+.gov h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
+.gov h2 strong{font-weight:700}
+.gov .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.25rem 2rem;margin-bottom:1.8rem}
+.gov .top>div:first-child{flex:1 1 16rem;min-width:0}
+.gov .eyebrow{font:400 .85rem var(--gf);letter-spacing:.05em;text-transform:uppercase;color:var(--navy);margin-bottom:.7rem}
+.gov .eyebrow i{font-style:normal;margin-inline:.5em;opacity:.6}
+.gov .by{color:var(--navy);margin-top:.8rem}
+.gov h2{font:400 clamp(1.35rem,2.2vw,1.75rem)/1.3 "Lora",Georgia,serif;letter-spacing:.02em;margin:0;text-wrap:balance}
+.gov .btns{flex:none;display:grid;gap:.6rem}
+.gov .read svg.x{fill:currentColor;stroke:none;width:.95rem;height:.95rem}
+.gov .read{display:flex;align-items:center;gap:.55rem;text-decoration:none;background:var(--navy);color:var(--govgrey);font:600 .9rem var(--gf);letter-spacing:.04em;text-transform:uppercase;padding:.75rem 1.2rem}
+.gov .read svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.gov .read:hover{background:var(--govblue)}
+.gov .fine{font:italic 400 .92rem/1.5 var(--gf);color:var(--govblue);margin:1.1rem 0 0}
+.gov .abstract{background:var(--abs);color:var(--abs-ink);padding:clamp(1.1rem,3vw,2rem)}
+.gov .abstract h3{font:600 1.35rem var(--gf);margin:0 0 .8rem}
+.gov .abstract p{margin:0;font:400 1.02rem/1.6 "Lora",Georgia,serif}
+.gov .thread{margin-top:1.8rem}
+.gov .thread>h3{font:600 .75rem var(--gf);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:0 0 .7rem}
+.gov blockquote.twitter-tweet{margin:0;border:1px solid var(--govgrey);border-radius:12px;padding:1.1rem 1.3rem;color:var(--abs-ink);font:400 1rem/1.5 var(--gf)}
+.gov blockquote.twitter-tweet p{margin:0 0 .8rem;white-space:pre-line}
+.gov blockquote.twitter-tweet a{color:var(--govblue)}
+
+@media (max-width:800px){
+  body{overflow:auto}
+  html,body{height:auto}
+  .split{grid-template-columns:minmax(0,1fr);height:auto}
+  .left{overflow:visible;padding-block:1.75rem}
+  h1{font-size:clamp(1.5rem,6.6vw,2.2rem)}
+  .stage{height:78vh;height:78svh;min-height:24rem}
+  .sw:hover,.sw[aria-pressed="true"]{transform:none}
+  .sw[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--on)}
+  .stage.open{height:auto;min-height:0}
+  .panel.on{position:relative;overflow:visible;padding-bottom:2rem}
+  .qs .card{grid-template-columns:auto auto minmax(0,1fr);row-gap:.6rem}
+  .qs .q{grid-column:1/-1;min-height:0;font-size:1.08rem}
+  .qs b{text-align:left;font-size:2.6rem}
+  .qs .tr{padding-inline:.8rem;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){ .panel,.stage>img,.sw,.card{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="split">
+  <div class="left">
+    <div class="intro">
+      <h1>Connor A. Stewart Hunter</h1>
+      <p>Hi!</p>
+      <p>I research AI risk. I used to coach debate. I also like forecasting.</p>
+      <p>Checkout my substack (where I write about AI and also debate). Or make forecasts on my prediction markets.</p>
+    </div>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <div class="switches">
+      <button class="sw o" data-panel="posts" aria-pressed="false"><span>my substack, Arcade Rhetoric</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+      <button class="sw s" data-panel="odds" aria-pressed="false"><span>my prediction markets on Manifold</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+      <button class="sw g" data-panel="more" aria-pressed="false"><span>my AI risk research at GovAI</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+    </div>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <form id="cform">
+      <h2>Contact Me</h2>
+      <div><label for="c-name">Name</label><input id="c-name" name="name" placeholder="Name" required></div>
+      <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" placeholder="Email" required></div>
+      <div class="wide"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" placeholder="Message" required></textarea></div>
+      <div class="wide send">
+        <button class="submit" type="submit">Submit</button>
+        <span class="social"><a href="https://ca.linkedin.com/in/connorashunter" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://twitter.com/connorashunter" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></span>
+      </div>
+      <div class="wide" id="cnote" role="status"></div>
+    </form>
+  </div>
+
+  <div class="stage" id="stage">
+    <img src="portrait.jpg" alt="Connor smiling in front of a leafy tree">
+
+    <section class="panel" id="posts" aria-label="Blog posts">
+      <div class="bar"><a class="pub" href="https://arcaderhetoric.substack.com/subscribe"><img src="logos/arcade-rhetoric.png" alt=""><span>Arcade Rhetoric</span></a><div class="seg" role="group" aria-label="Which posts to show"><button class="pillbtn" data-posts="new" aria-pressed="true">latest</button><button class="pillbtn" data-posts="top" aria-pressed="false">top</button></div></div>
+      <form class="subscribe" id="subform">
+        <label for="sub-email">Email address</label>
+        <input id="sub-email" type="email" placeholder="your email" autocomplete="email">
+        <a class="go" id="sub-go" href="https://arcaderhetoric.substack.com/subscribe">Subscribe</a>
+      </form>
+      <ul class="cards titles" id="titles"></ul>
+      <div class="morewrap" id="morewrap"><button class="pillbtn" id="seemore">see more</button><button class="pillbtn" id="seeall">see all</button></div>
+    </section>
+
+    <section class="panel" id="odds" aria-label="Forecasting questions">
+      <div class="bar"><a class="pub" href="https://manifold.markets/cash?tab=questions"><img src="logos/manifold.svg" alt=""><span>Manifold</span></a><div class="seg" role="group" aria-label="Which questions to show"><button class="pillbtn" data-odds="random" aria-pressed="true">shuffle</button><button class="pillbtn" data-odds="top" aria-pressed="false">top</button></div></div>
+      <ul class="cards qs" id="qs"></ul>
+    </section>
+
+    <section class="panel" id="more" aria-label="My AI risk research">
+      <article class="gov">
+        <div class="top">
+          <div>
+            <div class="eyebrow">Technical report<i>|</i>March 2026</div>
+            <h2><a href="https://www.governance.ai/research-paper/ai-and-bomb-plots-distinguishing-potential-effects-from-language-models"><strong>AI and Bomb Plots:</strong> Distinguishing Potential Effects from Language Models</a></h2>
+            <div class="by">Connor A. Stewart Hunter, Luca Righetti</div>
+          </div>
+          <div class="btns">
+            <a class="read" href="https://govai.b-cdn.net/AI_and_Bomb_Plots_Distinguishing_Potential_Effects_from_Language_Models.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/></svg>Read paper</a>
+            <a class="read" href="https://x.com/connorashunter/status/2037576099522400297"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>Read thread</a>
+          </div>
+        </div>
+        <div class="abstract">
+          <h3>Abstract</h3>
+          <p>Future AI systems could impact the risk of terrorist bomb plots. This technical report analyses two channels by which this risk could increase: (1) future AI could increase the technical skill of bomb plotters by providing higher quality assistance than what they could otherwise access, and (2) future AI could make plotters harder to detect. We note that detection could decline if future AI systems provide higher quality operational advice on how to avoid getting caught, or if they reduce the need for terrorists to contact others for support. A preliminary review of historical cases studies of terrorism finds precedent for the relevance of these channels. We show that a large fraction of bomb plots are foiled by law enforcement, making the detection mechanism important and potentially understudied in current AI safety evaluations. We also show parallels between mentorship that some plotters currently receive from other terrorists via the internet and several aspects of emerging AI capabilities, such as multimodality, troubleshooting, and tailored guidance. We conclude that assessments of AI risk should account not just for potentially dual-use technical knowledge, but also for consequences on the ability for threat actors to evade current law enforcement detection strategies.</p>
+        </div>
+        <p class="fine">This work represents the views of its authors, rather than the views of the organisation, and does not constitute legal advice. GovAI technical reports have received extensive feedback but have not gone through formal peer review.</p>
+      </article>
+    </section>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D = window.SITE_DATA;
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); kids.forEach(k => e.append(k)); return e; };
+const fmt = s => new Date(s + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const pct = p => p < 0.01 ? '<1' : p > 0.99 ? '>99' : String(Math.round(p * 100));
+const stage = document.getElementById('stage');
+
+let postMode = 'new', postCount = 4;
+function drawPosts(mode, more) {
+  if (mode !== postMode || !more) postCount = 4;
+  if (more) postCount = more === 'all' ? D.posts.length : postCount + 4;
+  postMode = mode;
+  const list = [...D.posts].sort(mode === 'top' ? (a, b) => a.top - b.top : (a, b) => b.d.localeCompare(a.d));
+  document.getElementById('titles').replaceChildren(...list.slice(0, postCount).map(p => el('li', {}, el('a', { class: 'card', href: p.url },
+    el('div', {}, el('b', { text: p.t }), el('span', { class: 'sub', text: p.s }), el('time', { class: 'meta', datetime: p.d, text: new Date(p.d + 'T00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) })),
+    p.img ? el('img', { src: p.img, alt: '', loading: 'lazy' }) : el('div')))));
+  document.querySelectorAll('[data-posts]').forEach(b => b.setAttribute('aria-pressed', b.dataset.posts === mode));
+  document.getElementById('morewrap').hidden = postCount >= list.length;
+  if (!more) document.getElementById('posts').scrollTop = 0;
+}
+document.querySelectorAll('[data-posts]').forEach(b => b.onclick = () => drawPosts(b.dataset.posts));
+document.getElementById('seemore').onclick = () => drawPosts(postMode, true);
+document.getElementById('seeall').onclick = () => drawPosts(postMode, 'all');
+drawPosts('new');
+
+let markets = D.markets;
+function deal(mode = 'random') {
+  const pool = [...markets]; let hand = [];
+  if (mode === 'top') hand = pool.sort((a, b) => b.n - a.n).slice(0, 5);
+  else while (hand.length < 5 && pool.length) hand.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  document.querySelectorAll('[data-odds]').forEach(b => b.setAttribute('aria-pressed', b.dataset.odds === mode));
+  document.getElementById('qs').replaceChildren(...hand.map(m => el('li', {}, el('a', { class: 'card', href: m.url },
+    el('b', {}, pct(m.p), el('small', { text: '%' })),
+    el('div', { class: 'tr' }, el('strong', { text: String(m.n) }), 'traders'),
+    el('span', { class: 'q', text: m.q })))));
+  document.getElementById('odds').scrollTop = 0;
+}
+document.querySelectorAll('[data-odds]').forEach(b => b.onclick = () => deal(b.dataset.odds));
+
+let current = null;
+function show(name) {
+  current = current === name ? null : name;
+  document.querySelectorAll('.panel').forEach(p => { p.classList.toggle('on', p.id === current); p.inert = p.id !== current; });
+  document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.panel === current));
+  stage.classList.toggle('open', !!current);
+  if (current === 'odds') deal();
+  if (current) { document.getElementById(current).scrollTop = 0; if (matchMedia('(max-width:800px)').matches) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+document.querySelectorAll('[data-panel]').forEach(b => b.onclick = () => show(b.dataset.panel));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) show(current); });
+document.querySelectorAll('.panel').forEach(p => p.inert = true);
+const subEmail = document.getElementById('sub-email'), subGo = document.getElementById('sub-go');
+subEmail.addEventListener('input', () => { const v = subEmail.value.trim(); subGo.href = 'https://arcaderhetoric.substack.com/subscribe' + (v ? '?email=' + encodeURIComponent(v) : ''); });
+document.getElementById('subform').addEventListener('submit', e => { e.preventDefault(); subGo.click(); });
+// Contact form: paste your Formspree form ID between the quotes (formspree.io gives you one per form).
+const FORM_ID = '';
+document.getElementById('cform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.currentTarget, note = document.getElementById('cnote');
+  if (!FORM_ID) { note.textContent = 'The contact form is not connected yet.'; return; }
+  note.textContent = 'Sending...';
+  try {
+    const r = await fetch('https://formspree.io/f/' + FORM_ID, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    if (!r.ok) throw new Error(r.status);
+    form.reset(); note.textContent = 'Thanks, your message was sent.';
+  } catch { note.textContent = 'That did not send. Please try again in a moment.'; }
+});
+
+{
+  fetch('https://api.manifold.markets/v0/search-markets?creatorId=GRaWlYn2fNah0bvr6OW28l28nFn1&filter=open&contractType=BINARY&sort=most-popular&limit=200')
+    .then(r => r.json()).then(a => { markets = a.map(m => ({ q: m.question, p: m.probability, n: m.uniqueBettorCount, url: m.url })); if (current === 'odds') deal(); }).catch(() => {});
+}
+</script>
+</body>
+</html>
