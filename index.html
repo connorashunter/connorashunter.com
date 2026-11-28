@@ -61,6 +61,7 @@ input::placeholder,textarea::placeholder{color:rgba(0,0,0,.4)}
 .social svg{width:1.6rem;height:1.6rem;fill:#000}
 #cnote{font-size:.85rem}
 
+.mphoto{display:none}
 .stage{position:relative;overflow:hidden;min-width:0;background:var(--on)}
 .stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 35%;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
 .stage.open>img{transform:scale(1.06);filter:blur(6px)}
@@ -132,24 +133,30 @@ a.card:hover{background:rgba(255,255,255,.52)}
 @media (max-width:800px){
   body{overflow:auto}
   html,body{height:auto}
-  .split{grid-template-columns:minmax(0,1fr);height:auto}
-  .left{overflow:visible;padding-block:1.75rem}
-  h1{font-size:clamp(1.5rem,6.6vw,2.2rem)}
-  .stage{height:78vh;height:78svh;min-height:24rem}
+  .split{display:flex;flex-direction:column;height:auto;gap:1.25rem;overflow-x:clip;padding-bottom:2rem}
+  .left{display:contents}
+  .mphoto{display:block;order:0;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:74% 28%}
+  .intro{order:1} .left>.rule{order:2;margin-inline:0} .switches{order:3} .stage{order:4} .switches~.rule{order:5} #cform{order:6}
+  .intro,.switches,#cform{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));min-width:0}
+  h1{font-size:min(2.2rem,6.3vw);margin-bottom:.9rem}
+  .stage{height:auto;min-height:0;background:none}
+  .stage:not(.open){display:none}
+  .stage>img{display:none}
   .sw:hover,.sw[aria-pressed="true"]{transform:none}
   .sw[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--on)}
-  .stage.open{height:auto;min-height:0}
   .panel.on{position:relative;overflow:visible;padding-bottom:2rem}
   .qs .card{grid-template-columns:auto auto minmax(0,1fr);row-gap:.6rem}
   .qs .q{grid-column:1/-1;min-height:0;font-size:1.08rem}
   .qs b{text-align:left;font-size:2.6rem}
   .qs .tr{padding-inline:.8rem;justify-self:start}
+  .subscribe input{width:auto;flex:1 1 9rem}
 }
 @media (prefers-reduced-motion:reduce){ .panel,.stage>img,.sw,.card{transition:none!important} }
 </style>
 </head>
 <body>
 <div class="split">
+  <img class="mphoto" src="portrait.jpg" alt="Connor smiling in front of a leafy tree">
   <div class="left">
     <div class="intro">
       <h1>Connor A. Stewart Hunter</h1>
@@ -270,7 +277,7 @@ function show(name) {
   document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.panel === current));
   stage.classList.toggle('open', !!current);
   if (current === 'odds') deal();
-  if (current) { document.getElementById(current).scrollTop = 0; if (matchMedia('(max-width:800px)').matches) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (current) { document.getElementById(current).scrollTop = 0; if (matchMedia('(max-width:800px)').matches) document.querySelector(`.sw[data-panel="${current}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }
 document.querySelectorAll('[data-panel]').forEach(b => b.onclick = () => show(b.dataset.panel));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) show(current); });
