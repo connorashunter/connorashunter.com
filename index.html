@@ -279,7 +279,7 @@ const subEmail = document.getElementById('sub-email'), subGo = document.getEleme
 subEmail.addEventListener('input', () => { const v = subEmail.value.trim(); subGo.href = 'https://arcaderhetoric.substack.com/subscribe' + (v ? '?email=' + encodeURIComponent(v) : ''); });
 document.getElementById('subform').addEventListener('submit', e => { e.preventDefault(); subGo.click(); });
 // Contact form: paste your Formspree form ID between the quotes (formspree.io gives you one per form).
-const FORM_ID = '';
+const FORM_ID = 'xaeozplj';
 document.getElementById('cform').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.currentTarget, note = document.getElementById('cnote');
