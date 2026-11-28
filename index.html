@@ -96,6 +96,12 @@ a.card:hover{background:rgba(255,255,255,.52)}
 .titles .card .sub{font-size:1.08rem;margin:.35rem 0 .4rem}
 .titles .card .meta{font-size:.82rem;font-weight:400;text-transform:uppercase;letter-spacing:.02em;opacity:.65}
 .titles img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.titles li{container-type:inline-size}
+@container (max-width:27rem){
+  .titles .card{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .titles img{aspect-ratio:16/9}
+  .titles .card b{overflow-wrap:anywhere}
+}
 #odds{display:flex;flex-direction:column}
 #odds .bar{flex:none}
 .qs{margin-block:auto;gap:1.15rem}
