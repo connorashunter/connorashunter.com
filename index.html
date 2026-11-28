@@ -111,6 +111,13 @@ a.card:hover{background:rgba(255,255,255,.52)}
 .qs .q{font-size:1.15rem;line-height:1.35;min-height:4.05em;display:flex;align-items:center}
 .qs .tr{font:500 .8rem/1.2 var(--mono);opacity:.8;text-align:center;border-inline:1.5px solid rgba(0,0,0,.18);padding-block:.3rem}
 .qs .tr strong{display:block;font:400 1.15rem/1.1 var(--head)}
+.qs li{container-type:inline-size}
+@container (max-width:30rem){
+  .qs .card{grid-template-columns:auto auto minmax(0,1fr);row-gap:.6rem}
+  .qs .q{grid-column:1/-1;min-height:0;font-size:1.08rem}
+  .qs b{text-align:left;font-size:2.6rem}
+  .qs .tr{padding-inline:.8rem;justify-self:start}
+}
 .gov{--gf:"Figtree","Proxima Nova","Segoe UI",system-ui,sans-serif;background:var(--white);color:var(--govblue);font:400 1.05rem/1.55 var(--gf);padding:clamp(1.5rem,4vw,3rem);margin-top:clamp(1.25rem,4vw,3rem)}
 .gov h2 a{color:inherit;text-decoration:none}
 .gov h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
@@ -151,10 +158,6 @@ a.card:hover{background:rgba(255,255,255,.52)}
   .sw:hover,.sw[aria-pressed="true"]{transform:none}
   .sw[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--on)}
   .panel.on{position:relative;overflow:visible;padding-bottom:2rem}
-  .qs .card{grid-template-columns:auto auto minmax(0,1fr);row-gap:.6rem}
-  .qs .q{grid-column:1/-1;min-height:0;font-size:1.08rem}
-  .qs b{text-align:left;font-size:2.6rem}
-  .qs .tr{padding-inline:.8rem;justify-self:start}
   .subscribe input{width:auto;flex:1 1 9rem}
 }
 @media (prefers-reduced-motion:reduce){ .panel,.stage>img,.sw,.card{transition:none!important} }
