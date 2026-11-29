@@ -77,11 +77,6 @@ input::placeholder,textarea::placeholder{color:rgba(0,0,0,.4)}
 .pillbtn{font:500 .95rem var(--mono);border:1.5px solid currentColor;border-radius:99px;background:transparent;padding:.3rem .95rem;cursor:pointer;text-decoration:none;color:inherit}
 .pillbtn:hover,.pillbtn[aria-pressed="true"]{background:var(--on);border-color:var(--on);color:var(--paper)}
 
-.subscribe{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.7rem;background:rgba(255,255,255,.5);color:var(--on);border-radius:16px;padding:.9rem 1rem;margin:.4rem auto .75rem;width:fit-content;max-width:100%}
-.subscribe input{flex:0 1 20rem;width:20rem;min-width:0;background:transparent;border:1.5px solid rgba(0,0,0,.3);color:var(--on);border-radius:10px;padding:.6rem .9rem;font:400 1rem var(--body)}
-.subscribe input::placeholder{color:rgba(0,0,0,.45)}
-.subscribe .go{font:500 1rem var(--mono);text-decoration:none;background:var(--brown);color:var(--paper);border-radius:10px;padding:.62rem 1.2rem}
-.subscribe .go:hover{background:var(--on)}
 .morewrap{display:flex;justify-content:center;gap:.6rem;padding-top:1.25rem}
 .morewrap .pillbtn{font-size:1rem;padding:.5rem 1.6rem}
 .cards{list-style:none;margin:0;padding:.4rem 0 0;display:grid;gap:.75rem}
@@ -165,8 +160,7 @@ a.card:hover{background:rgba(255,255,255,.52)}
   .sw:hover,.sw[aria-pressed="true"]{transform:none}
   .sw[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--on)}
   .panel.on{position:relative;overflow:visible;padding-bottom:2rem}
-  .subscribe input{width:auto;flex:1 1 9rem}
-}
+  }
 @media (prefers-reduced-motion:reduce){ .panel,.stage>img,.sw,.card{transition:none!important} }
 </style>
 </head>
@@ -209,11 +203,6 @@ a.card:hover{background:rgba(255,255,255,.52)}
 
     <section class="panel" id="posts" aria-label="Blog posts">
       <div class="bar"><a class="pub" href="https://arcaderhetoric.substack.com/subscribe"><img src="logos/arcade-rhetoric.png" alt=""><span>Arcade Rhetoric</span></a><div class="seg" role="group" aria-label="Which posts to show"><button class="pillbtn" data-posts="new" aria-pressed="true">latest</button><button class="pillbtn" data-posts="top" aria-pressed="false">top</button></div></div>
-      <form class="subscribe" id="subform">
-        <label for="sub-email">Email address</label>
-        <input id="sub-email" type="email" placeholder="your email" autocomplete="email">
-        <a class="go" id="sub-go" href="https://arcaderhetoric.substack.com/subscribe">Subscribe</a>
-      </form>
       <ul class="cards titles" id="titles"></ul>
       <div class="morewrap" id="morewrap"><button class="pillbtn" id="seemore">see more</button><button class="pillbtn" id="seeall">see all</button></div>
     </section>
@@ -298,9 +287,6 @@ function show(name) {
 document.querySelectorAll('[data-panel]').forEach(b => b.onclick = () => show(b.dataset.panel));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) show(current); });
 document.querySelectorAll('.panel').forEach(p => p.inert = true);
-const subEmail = document.getElementById('sub-email'), subGo = document.getElementById('sub-go');
-subEmail.addEventListener('input', () => { const v = subEmail.value.trim(); subGo.href = 'https://arcaderhetoric.substack.com/subscribe' + (v ? '?email=' + encodeURIComponent(v) : ''); });
-document.getElementById('subform').addEventListener('submit', e => { e.preventDefault(); subGo.click(); });
 // Contact form: paste your Formspree form ID between the quotes (formspree.io gives you one per form).
 const FORM_ID = 'xaeozplj';
 document.getElementById('cform').addEventListener('submit', async e => {
