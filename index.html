@@ -35,6 +35,8 @@ button{font:inherit;color:inherit}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:100%}
 .left{display:flex;flex-direction:column;gap:1.1rem;overflow-y:auto;scrollbar-width:thin;padding-block:clamp(1.25rem,3.5vh,3.25rem);padding-left:max(clamp(20px,4.5vw,4rem),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,4.5vw,4rem),env(safe-area-inset-right,0px));min-width:0}
 h1{font:400 min(2.4rem,2.4vw)/1.1 var(--head);color:var(--ink);margin:0 0 1.1rem;white-space:nowrap}
+.home{all:unset;cursor:pointer}
+.home:focus-visible{outline:3px solid var(--on);outline-offset:3px}
 .intro p{margin:0 0 .7rem}
 .intro p:last-child{margin:0}
 .rule{flex:none;height:9px;background:repeating-linear-gradient(-45deg,var(--line) 0 1.5px,transparent 1.5px 6px);margin-inline:calc(-1 * clamp(20px,4.5vw,4rem))}
@@ -169,7 +171,7 @@ a.card:hover{background:rgba(255,255,255,.52)}
   <img class="mphoto" src="portrait.jpg" alt="Connor smiling in front of a leafy tree">
   <div class="left">
     <div class="intro">
-      <h1>Connor A. Stewart Hunter</h1>
+      <h1><button class="home" type="button" id="home">Connor A. Stewart Hunter</button></h1>
       <p>Hi!</p>
       <p>I research AI risk. I used to coach debate. I also like forecasting.</p>
       <p>Checkout my substack (where I write about AI and also debate). Or make forecasts on my prediction markets.</p>
@@ -286,6 +288,7 @@ function show(name) {
 }
 document.querySelectorAll('[data-panel]').forEach(b => b.onclick = () => show(b.dataset.panel));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) show(current); });
+document.getElementById('home').onclick = () => { if (current) show(current); if (matchMedia('(max-width:800px)').matches) scrollTo({ top: 0, behavior: 'smooth' }); };
 document.querySelectorAll('.panel').forEach(p => p.inert = true);
 // Contact form: paste your Formspree form ID between the quotes (formspree.io gives you one per form).
 const FORM_ID = 'xaeozplj';
